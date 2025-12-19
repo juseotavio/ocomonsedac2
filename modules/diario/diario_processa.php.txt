@@ -1,0 +1,24 @@
+require_once "../../includes/config.inc.php";
+
+
+// gera protocolo
+$prot = gerarProtocolo($conn);
+
+
+// upload imagem
+$imgPath = null;
+if ($_FILES['imagem']['tmp_name']) {
+$imgPath = '../../uploads/diario/'.$prot.'.jpg';
+move_uploaded_file($_FILES['imagem']['tmp_name'], $imgPath);
+}
+
+
+// grava banco
+$sql = "INSERT INTO ocomon_diario
+(protocolo, usuario_id, usuario_nome, usuario_email, data_registro, campo_1, campo_2, imagem)
+VALUES (?,?,?,?,?,?,?,?)";
+
+
+// depois chama PDF + email
+include 'diario_pdf.php';
+include 'diario_email.php';

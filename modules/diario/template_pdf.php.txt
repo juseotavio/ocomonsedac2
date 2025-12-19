@@ -1,0 +1,6 @@
+<h2>DIÁRIO – Protocolo <?= $protocolo ?></h2>
+<p>Usuário: <?= $usuario_nome ?></p>
+<p>Data: <?= $data ?></p>
+<hr>
+<p><?= $campo_1 ?></p>
+<p><?= nl2br($campo_2) ?></p>
